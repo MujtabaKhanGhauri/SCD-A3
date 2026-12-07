@@ -1,0 +1,51 @@
+docker volume inspect it-support-postgres-data
+docker volume ls
+docker ps -a
+docker compose down
+docker image inspect it-support-app:1.0 \
+  --format 'ID={{.Id}} Size={{.Size}}'
+docker image inspect service-request-portal:1.0 \
+  --format 'ID={{.Id}} Size={{.Size}}'
+docker inspect it-support-app \
+  --format 'Image={{.Config.Image}} Status={{.State.Status}}'
+docker stats --no-stream
+docker compose ps
+clear
+ckear
+docker image inspect
+docker inspect
+sed -E '/^[A-Z][A-Z0-9_]*=/ s/=.*/=<hidden>/' .env
+sed -E '/^[A-Z][A-Z0-9]=/ s/=./=<hidden>/' .env
+docker compose logs --tail 50
+docker compose config --services
+docker compose up -d
+docker exec it-support-app python --version
+docker ps
+docker logs --tail 50 it-support-app
+docker logs --tail 50 it-support-app:1.0
+docker network inspect it-support-net
+docker network ls
+docker compose up -d --build
+cp .env.example .env
+curl -i http://localhost:8000/tickets
+curl -i -X PATCH http://localhost:8000/tickets/1/status \
+-H "Content-Type: application/json" \
+-d '{
+  "status": "In Progress"
+}'
+curl -i -X POST http://localhost:8000/tickets \
+-H "Content-Type: application/json" \
+-d '{
+  "requester_name": "Mujtaba",
+  "title": "Wi-Fi is not working",
+  "description": "The office Wi-Fi keeps disconnecting."
+}'
+curl -i http://localhost:8000/health
+docker ps | grep "it"
+docker volume create it-support-postgres-data
+docker network create it-support-net
+docker image ls it-support-app:1.0
+docker image ls
+docker image ls it_support_ticker_app
+docker cp .env.example .env
+docker build -t it-support-app:1.0 .
